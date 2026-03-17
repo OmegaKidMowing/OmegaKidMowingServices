@@ -1,0 +1,131 @@
+-- lawncare_website.lua
+
+local html = [[
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lawn Care Services</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4fff4;
+            color: #333;
+        }
+        header {
+            background-color: #2e7d32;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        nav {
+            background: #1b5e20;
+            padding: 10px;
+            text-align: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 40px;
+        }
+        .cta {
+            background: #4caf50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        footer {
+            background: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Reliable Lawn Care You Can Trust</h1>
+    <p>Affordable, fast, and professional lawn mowing services</p>
+</header>
+
+<nav>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<section>
+    <h2>Welcome</h2>
+    <p>
+        We provide dependable lawn care services for homeowners and small businesses.
+        Whether you need a quick mow or full yard maintenance, we show up on time and get the job done right—every time.
+    </p>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <ul>
+        <li><strong>Lawn Mowing:</strong> Regular mowing to keep your grass perfect.</li>
+        <li><strong>Edging & Trimming:</strong> Clean, sharp edges for a polished look.</li>
+        <li><strong>Yard Cleanup:</strong> Remove leaves and debris quickly.</li>
+        <li><strong>Seasonal Maintenance:</strong> Spring and fall cleanups.</li>
+        <li><strong>Custom Requests:</strong> Contact us for special jobs.</li>
+    </ul>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>
+        We’re a hardworking, reliable lawn care service dedicated to making your yard look its best.
+        We take pride in our attention to detail and commitment to customer satisfaction.
+    </p>
+</section>
+
+<section class="cta">
+    <h2>Get a Free Quote</h2>
+    <p>Call or email us today!</p>
+    <p><strong>Phone:</strong> (1) 402-547-8562</p>
+    <p><strong>Email:</strong> nieto.cayden@icloud.com</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Name</p>
+    <p>Phone Number</p>
+    <p>Email</p>
+    <p>Message</p>
+    <p>Call or email us today for a fast, free quote—we look forward to working with you!</p>
+</section>
+
+<footer>
+    <p>Phone: (1) 402-547-8562 | Email: nieto.cayden@icloud.com</p>
+    <p>Serving local residential and commercial clients</p>
+</footer>
+
+</body>
+</html>
+]]
+
+-- Simple HTTP server (requires LuaSocket)
+local socket = require("socket")
+local server = assert(socket.bind("*", 8080))
+
+print("Website running at http://localhost:8080/")
+
+while true do
+    local client = server:accept()
+    client:receive()
+
+    client:send("HTTP/1.1 200 OK\r\n")
+    client:send("Content-Type: text/html\r\n\r\n")
+    client:send(html)
+
+    client:close()
+end
